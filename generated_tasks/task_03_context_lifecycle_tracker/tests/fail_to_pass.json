@@ -1,0 +1,8 @@
+[
+  "test_feature.py::test_tracker_init",
+  "test_feature.py::test_tracker_record_created",
+  "test_feature.py::test_tracker_record_destroyed",
+  "test_feature.py::test_tracker_unbalanced",
+  "test_feature.py::test_tracker_summary",
+  "test_feature.py::test_tracker_multiple_events"
+]

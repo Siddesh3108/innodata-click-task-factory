@@ -1,0 +1,3 @@
+Add a new helper function `filter_completion_candidates` to the end of `src/click/shell_completion.py`. The function takes a list of candidate strings and an incomplete prefix, validates input types, and returns a new list containing only those candidates that start with the given prefix, ignoring case. If the incomplete prefix is empty, return the original list unchanged. Raise `TypeError` if `candidates` is not a list or any element is not a string. This function must be importable via `from click.shell_completion import filter_completion_candidates` and should not modify any existing Click classes or functions.
+
+The implementation should be concise, well‑documented, and placed after the existing code using an empty `old_str` replacement. No other files may be edited.

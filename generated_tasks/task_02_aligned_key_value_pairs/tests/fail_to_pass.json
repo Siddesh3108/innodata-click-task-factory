@@ -1,0 +1,4 @@
+[
+  "test_feature.py::test_basic_alignment",
+  "test_feature.py::test_invalid_input"
+]

@@ -1,0 +1,8 @@
+.venv/
+click/
+sample-click-task/
+validation_logs/*_nop/
+validation_logs/*_oracle/
+validation_logs/*.log
+*.zip
+__pycache__/

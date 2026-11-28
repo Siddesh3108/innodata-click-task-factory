@@ -1,0 +1,37 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..e97edc8 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -142,3 +142,6 @@ def __getattr__(name: str) -> object:
+         return _get_text_stream
+ 
+     raise AttributeError(name)
++
++# Export the new aligned formatter
++from .formatting import format_key_value_pairs_aligned
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..050662d 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -318,3 +318,21 @@ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+ 
+     rv.sort(key=lambda x: x[0])
+     return ", ".join(x[1] for x in rv), any_prefix_is_slash
++
++def format_key_value_pairs_aligned(data: dict[str, str]) -> str:
++    """Return a formatted string of *key*: *value* pairs.
++
++    Keys are left‑justified to the width of the longest key, a colon and a space
++    separate the key from its value, and lines are joined with ``"\n"``. The
++    original insertion order of *data* is preserved. An empty mapping returns an
++    empty string. ``TypeError`` is raised for non‑mapping inputs.
++    """
++    if not isinstance(data, dict):
++        raise TypeError("data must be a dict of strings to strings")
++    if not data:
++        return ""
++    max_len = max(len(str(k)) for k in data)
++    lines = []
++    for key, value in data.items():
++        lines.append(f"{str(key).ljust(max_len)}: {value}")
++    return "\n".join(lines)

@@ -1,0 +1,8 @@
+[
+  "test_feature.py::test_filter_basic_match",
+  "test_feature.py::test_filter_case_insensitive",
+  "test_feature.py::test_filter_empty_incomplete_returns_all",
+  "test_feature.py::test_filter_invalid_candidates_type",
+  "test_feature.py::test_filter_invalid_element_type",
+  "test_feature.py::test_filter_invalid_incomplete_type"
+]

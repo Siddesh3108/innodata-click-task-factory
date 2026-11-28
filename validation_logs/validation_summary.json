@@ -1,0 +1,32 @@
+[
+  {
+    "task": "task_01_duration_param_type",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "status": "PASS"
+  },
+  {
+    "task": "task_02_aligned_key_value_pairs",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "status": "PASS"
+  },
+  {
+    "task": "task_03_context_lifecycle_tracker",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "status": "PASS"
+  },
+  {
+    "task": "task_04_version_flag_option",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "status": "PASS"
+  },
+  {
+    "task": "task_05_filter_completion_candidates",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "status": "PASS"
+  }
+]

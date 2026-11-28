@@ -1,0 +1,54 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..ca9c8cf 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -141,4 +141,9 @@ def __getattr__(name: str) -> object:
+         )
+         return _get_text_stream
+ 
++    if name == "version_flag_option":
++        from .decorators import version_flag_option
++
++        return version_flag_option
++
+     raise AttributeError(name)
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..d16df3f 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -623,3 +623,35 @@ def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     kwargs.setdefault("callback", show_help)
+ 
+     return option(*param_decls, **kwargs)
++
++def version_flag_option(
++    version: str,
++    *param_decls: str,
++    **kwargs: t.Any,
++) -> t.Callable[[FC], FC]:
++    """Add a ``--version`` option that prints a static version string and exits.
++
++    :param version: The version string to print.
++    :param param_decls: One or more option names. Defaults to the single
++        value ``--version``.
++    :param kwargs: Extra arguments are passed to :func:`option`.
++
++    .. versionadded:: 8.5.0
++    """
++
++    def show_version(ctx: Context, param: Parameter, value: bool) -> None:
++        if not value or ctx.resilient_parsing:
++            return
++
++        echo(version, color=ctx.color)
++        ctx.exit()
++
++    if not param_decls:
++        param_decls = ("--version",)
++
++    kwargs.setdefault("is_flag", True)
++    kwargs.setdefault("expose_value", False)
++    kwargs.setdefault("is_eager", True)
++    kwargs.setdefault("help", _("Show the version and exit."))
++    kwargs["callback"] = show_version
++    return option(*param_decls, **kwargs)

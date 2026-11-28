@@ -1,0 +1,32 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..db6278b 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -794,3 +794,27 @@ def _resolve_incomplete(
+     # There were no unparsed arguments, the command may be a group that
+     # will provide command name completions.
+     return ctx.command, incomplete
++
++def filter_completion_candidates(candidates: list[str], incomplete: str) -> list[str]:
++    """Return a filtered list of *candidates* that start with *incomplete*.
++
++    The comparison is case‑insensitive. If *incomplete* is an empty string the
++    original *candidates* list is returned unchanged. ``TypeError`` is raised
++    when *candidates* is not a list or when any element of the list is not a
++    string.
++    """
++    if not isinstance(candidates, list):
++        raise TypeError("candidates must be a list of strings")
++    if not isinstance(incomplete, str):
++        raise TypeError("incomplete must be a string")
++
++    # Validate each element is a string.
++    for item in candidates:
++        if not isinstance(item, str):
++            raise TypeError("all candidates must be strings")
++
++    if incomplete == "":
++        return candidates[:]
++
++    lower_incomplete = incomplete.lower()
++    return [c for c in candidates if c.lower().startswith(lower_incomplete)]

@@ -1,0 +1,6 @@
+[
+  "test_feature.py::test_version_flag_option_prints_version",
+  "test_feature.py::test_version_flag_option_custom_name",
+  "test_feature.py::test_version_flag_option_no_flag_runs_command",
+  "test_feature.py::test_version_flag_option_help_text"
+]

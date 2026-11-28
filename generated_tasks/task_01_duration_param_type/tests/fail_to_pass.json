@@ -1,0 +1,17 @@
+[
+  "test_feature.py::test_duration_hours",
+  "test_feature.py::test_duration_minutes",
+  "test_feature.py::test_duration_seconds",
+  "test_feature.py::test_duration_milliseconds",
+  "test_feature.py::test_duration_combined",
+  "test_feature.py::test_duration_full",
+  "test_feature.py::test_duration_with_ms",
+  "test_feature.py::test_duration_numeric_passthrough",
+  "test_feature.py::test_duration_invalid_string",
+  "test_feature.py::test_duration_empty_string",
+  "test_feature.py::test_duration_whitespace_only",
+  "test_feature.py::test_duration_no_units",
+  "test_feature.py::test_duration_is_param_type",
+  "test_feature.py::test_duration_name",
+  "test_feature.py::test_duration_in_command"
+]
